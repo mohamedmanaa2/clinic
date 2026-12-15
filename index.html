@@ -686,6 +686,7 @@ async function confirmBooking() {
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
+    console.error('BOOKING_FAIL', e && e.message ? e.message : e);
     toast('الحجز ما تمّش — حاول تاني');
     if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الحجز'; }
   }
