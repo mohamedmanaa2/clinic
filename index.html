@@ -806,13 +806,18 @@ async function ensureTodayData() {
 }
 
 /* ============ بدء التشغيل ============ */
+async function loadWithRetry() {
+  try { await loadAll(); }
+  catch (e) { await new Promise(function (r) { setTimeout(r, 2500); }); await loadAll(); }
+}
+
 async function init() {
   try {
     const qp = new URLSearchParams(location.search);
     const tb = qp.get('tab');
     if (tb && ['booking', 'reception', 'doctors', 'patients', 'reminders'].indexOf(tb) >= 0) S.tab = tb;
     if (qp.get('patient')) { S.patientId = Number(qp.get('patient')); S.tab = 'patients'; }
-    await loadAll();
+    await loadWithRetry();
     await ensureTodayData();
     S.error = null;
   } catch (e) {
