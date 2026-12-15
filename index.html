@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="نظام حجز مواعيد العيادات من أبعاد - نسخة تجريبية">
+<title>عيادة النور التخصصية | حجز المواعيد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --teal:#0f766e;--teal-dark:#0b5f59;--mint:#ecfdf5;--mint-2:#d1fae5;
+  --ink:#0f172a;--muted:#64748b;--line:#e6ebf1;--bg:#f4f7f8;
+  --amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;
+  --blue:#1d4ed8;--blue-bg:#dbeafe;--green:#15803d;--green-bg:#dcfce7;
+  --radius:18px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px -20px rgba(15,23,42,.45);
+}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{border:0;background:none;color:inherit;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--teal);text-decoration:none}
+.head{background:linear-gradient(140deg,#0f766e 0%,#0b5f59 62%,#0a4f4a 100%);color:#fff;padding:16px 18px 24px;border-radius:0 0 26px 26px;position:relative;box-shadow:0 12px 30px -20px rgba(11,95,89,.95)}
+.head-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.22)}
+.logo svg{width:24px;height:24px}
+.head h1{font-size:17.5px;font-weight:800;letter-spacing:-.2px}
+.head .sub{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:1px}
+.demo-chip{position:absolute;left:16px;top:16px;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);padding:4px 9px;border-radius:999px;color:#fff}
+.page{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.sec-title{font-size:14px;font-weight:800;margin:16px 2px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-title .hint{font-size:12px;font-weight:600;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:#f1f5f9;color:#475569;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.soft{background:var(--mint);color:var(--teal-dark)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge.blue{background:var(--blue-bg);color:var(--blue)}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.teal{background:var(--mint-2);color:var(--teal-dark)}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.red{background:var(--red-bg);color:var(--red)}
+.badge.gray{background:#f1f5f9;color:#64748b}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:14px;background:var(--teal);color:#fff;font-size:14.5px;font-weight:700;transition:transform .08s ease,opacity .15s}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:8px 13px;font-size:12.5px;border-radius:11px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #fecaca}
+.btn.line{background:var(--mint);color:var(--teal-dark);border:1px solid var(--mint-2)}
+.btn.wa{background:#25d366;color:#06381c}
+.doc{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:var(--shadow)}
+.doc.sel{border-color:var(--teal);background:#f7fdfb;box-shadow:0 0 0 2px rgba(15,118,110,.12)}
+.avatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.doc .nm{font-weight:700;font-size:14.5px}
+.doc .sp{font-size:12.5px;color:var(--muted);margin-top:1px}
+.doc .meta{font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-size:13.5px;font-weight:600}
+.slot.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slot.off{background:#f8fafc;color:#cbd5e1;text-decoration:line-through;font-weight:500}
+.date-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.date-btn{flex:0 0 auto;min-width:68px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 6px;text-align:center}
+.date-btn .d{font-size:11.5px;color:var(--muted)}
+.date-btn .n{font-size:16px;font-weight:800;line-height:1.35}
+.date-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.date-btn.active .d{color:rgba(255,255,255,.82)}
+.date-btn.off{opacity:.4}
+label.field{display:block;margin-bottom:11px}
+label.field .lb{font-size:12.5px;font-weight:700;color:#334155;margin-bottom:5px;display:block}
+input,textarea,select{width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:#fff;font-size:14.5px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+textarea{min-height:74px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px 5px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:19px;line-height:1.3}
+.stat span{font-size:11px;color:var(--muted);font-weight:600}
+.appt{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.appt:last-child{border-bottom:0;padding-bottom:0}
+.tbox{width:58px;flex:0 0 auto;background:#f1f5f9;border-radius:12px;padding:7px 4px;text-align:center;font-weight:800;font-size:13px;height:fit-content}
+.tbox small{display:block;font-size:10px;font-weight:600;color:var(--muted)}
+.appt .body{flex:1;min-width:0}
+.appt .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.appt .sv{font-size:12.5px;color:var(--muted);margin-top:1px}
+.appt .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.visit{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.visit:last-child{border-bottom:0}
+.visit .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:8px;flex:0 0 auto}
+.wa{background:#e7f8ee;border:1px solid #c9ecd8;border-radius:16px;padding:12px;max-width:100%}
+.wa .bubble{background:#fff;border-radius:12px 12px 4px 12px;padding:10px 12px;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.06);white-space:pre-wrap}
+.wa .t{font-size:10.5px;color:#5f7d6c;text-align:left;margin-top:5px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:40}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;font-size:10.5px;font-weight:700;color:#94a3b8;border-radius:12px}
+.nav button svg{width:21px;height:21px}
+.nav button.active{color:var(--teal);background:var(--mint)}
+.sheet-wrap{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:760px;max-height:88vh;overflow:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .grab{width:42px;height:4px;border-radius:99px;background:#e2e8f0;margin:0 auto 12px}
+.sheet h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:80;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13px}
+.empty .ico{font-size:30px;margin-bottom:6px}
+.footer{text-align:center;font-size:11.5px;color:#94a3b8;padding:18px 0 6px}
+.skel{background:linear-gradient(90deg,#eef2f6 25%,#f7f9fb 37%,#eef2f6 63%);background-size:400% 100%;animation:sk 1.3s infinite;border-radius:12px;height:64px;margin-bottom:10px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.pill-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="demo-chip">نسخة تجريبية</div>
+  <div class="head-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </div>
+    <div>
+      <h1>عيادة النور التخصصية</h1>
+      <div class="sub" id="headSub">شبين الكوم - المنوفية</div>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="app">
+  <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+</main>
+
+<nav class="nav" id="nav">
+  <button data-tab="booking" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v4M10 15h4"/></svg>
+    حجز موعد
+  </button>
+  <button data-tab="reception">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    الاستقبال
+  </button>
+  <button data-tab="doctors">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v4a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="11" r="2.2"/></svg>
+    الأطباء
+  </button>
+  <button data-tab="patients">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c0-3.3 2.5-5.6 5.5-5.6s5.5 2.3 5.5 5.6"/><path d="M17 8.5h4M19 6.5v4"/></svg>
+    المرضى
+  </button>
+  <button data-tab="reminders">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 4-1.6 5.4-2 6h16c-.4-.6-2-2-2-6Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg>
+    التذكيرات
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div id="sheetHost"></div>
+<script>
+/* ============ إعدادات ============ */
+const SB = { url: 'https://vrmtaepvupbfknogflxr.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZybXRhZXB2dXBiZmtub2dmbHhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjY3MDIsImV4cCI6MjExMjk0MjcwMn0.gbOMs868xNMNu8U3om0llJjhiOaRgbfcfnanOQTVo0w' };
+const TZ = 'Africa/Cairo';
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DAYS_SHORT = ['حد','اتنين','تلات','أربع','خميس','جمعة','سبت'];
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const STATUS = {
+  confirmed: { t: 'مؤكد', c: 'blue' },
+  waiting:   { t: 'في الانتظار', c: 'amber' },
+  in_visit:  { t: 'داخل الكشف', c: 'teal' },
+  done:      { t: 'تم الكشف', c: 'green' },
+  cancelled: { t: 'ملغي', c: 'red' }
+};
+
+/* ============ مساعدات ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isoToday = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+function isoAdd(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+function dObj(iso) { return new Date(iso + 'T12:00:00'); }
+const weekday = (iso) => dObj(iso).getDay();
+function arabicDate(iso) { const d = dObj(iso); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+function shortDate(iso) { const d = dObj(iso); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+function fmtTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const ap = h < 12 ? 'ص' : 'م';
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return hh + ':' + String(m).padStart(2, '0') + ' ' + ap;
+}
+function addMinutes(t, mins) {
+  const [h, m] = t.split(':').map(Number);
+  const total = h * 60 + m + mins;
+  return String(Math.floor(total / 60) % 24).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+}
+function initials(name) {
+  const parts = String(name).replace(/^د\.\s*/, '').trim().split(/\s+/);
+  return (parts[0] || '') + ' ' + (parts[1] ? parts[1][0] : '');
+}
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ============ الاتصال بقاعدة البيانات ============ */
+async function sb(path, opts = {}) {
+  const res = await fetch(SB.url + '/rest/v1/' + path, {
+    method: opts.method || 'GET',
+    headers: Object.assign({
+      apikey: SB.key,
+      Authorization: 'Bearer ' + SB.key,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    }, opts.headers || {}),
+    body: opts.body
+  });
+  const txt = await res.text();
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + txt.slice(0, 200));
+  return txt ? JSON.parse(txt) : null;
+}
+
+/* ============ الحالة ============ */
+const S = {
+  loading: true,
+  error: null,
+  tab: 'booking',
+  doctors: [], services: [], patients: [], appts: [],
+  booking: { doctorId: null, serviceId: null, date: null, time: null, name: '', phone: '' },
+  done: null,
+  recFilter: 'all',
+  patientQuery: '',
+  patientId: null,
+  doctorEdit: null
+};
+
+async function loadAll() {
+  const from = isoAdd(isoToday(), -120), to = isoAdd(isoToday(), 21);
+  const [docs, servs, pats, appts] = await Promise.all([
+    sb('doctors?select=*&order=id'),
+    sb('services?select=*&order=id'),
+    sb('patients?select=*&order=name'),
+    sb('appointments?select=*,patient:patients(id,name,phone,age,gender),service:services(id,name,price)&appt_date=gte.' + from + '&appt_date=lte.' + to + '&order=appt_date,appt_time')
+  ]);
+  S.doctors = docs; S.services = servs; S.patients = pats; S.appts = appts;
+  S.loading = false;
+}
+
+async function refreshAppts() {
+  const from = isoAdd(isoToday(), -120), to = isoAdd(isoToday(), 21);
+  S.appts = await sb('appointments?select=*,patient:patients(id,name,phone,age,gender),service:services(id,name,price)&appt_date=gte.' + from + '&appt_date=lte.' + to + '&order=appt_date,appt_time');
+}
+
+/* ============ بيانات اليوم ============ */
+const todayAppts = () => S.appts.filter(a => a.appt_date === isoToday());
+const docById = (id) => S.doctors.find(d => d.id === id);
+const servById = (id) => S.services.find(s => s.id === id);
+
+/* ============ الرسم العام ============ */
+function render() {
+  const nav = $('#nav');
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.tab === S.tab));
+  const app = $('#app');
+  if (S.loading) { app.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'; return; }
+  if (S.error) {
+    app.innerHTML = '<div class="card center"><div style="font-size:30px">⚠️</div><h3 style="margin:8px 0">تعذر تحميل البيانات</h3><p class="small muted">اتأكد من الاتصال بالإنترنت وحاول تاني.</p><button class="btn" style="margin-top:12px" data-act="reload">إعادة المحاولة</button></div>';
+    return;
+  }
+  if (S.tab === 'booking') app.innerHTML = renderBooking();
+  else if (S.tab === 'reception') app.innerHTML = renderReception();
+  else if (S.tab === 'doctors') app.innerHTML = renderDoctors();
+  else if (S.tab === 'patients') app.innerHTML = renderPatients();
+  else app.innerHTML = renderReminders();
+  app.insertAdjacentHTML('beforeend', '<div class="footer">نظام حجز العيادات — نسخة تجريبية من أبعاد</div>');
+  if (S.tab === 'booking') { const n = $('#bkName'), p = $('#bkPhone'); if (n) n.value = S.booking.name; if (p) p.value = S.booking.phone; }
+  const headSub = $('#headSub');
+  headSub.textContent = arabicDate(isoToday()) + ' — شبين الكوم، المنوفية';
+}
+
+/* ============ 1) حجز موعد ============ */
+function renderBooking() {
+  if (S.done) return renderBookingDone();
+  const b = S.booking;
+  const doc = b.doctorId ? docById(b.doctorId) : null;
+  let h = '';
+
+  h += '<div class="sec-title">احجز موعد <span class="hint">الخطوة 1 من 3</span></div>';
+  h += S.doctors.map(d => `
+    <button class="doc ${b.doctorId === d.id ? 'sel' : ''}" data-act="pickDoc" data-id="${d.id}">
+      <div class="avatar" style="background:${d.color || '#0f766e'}">${esc(initials(d.name))}</div>
+      <div style="flex:1;min-width:0">
+        <div class="nm">${esc(d.name)}</div>
+        <div class="sp">${esc(d.specialty)}</div>
+        <div class="meta">
+          <span>${esc(d.room || '')}</span>
+          <span>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</span>
+          <span>الكشف ${d.slot_minutes} دقيقة</span>
+        </div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>`).join('');
+
+  if (doc) {
+    const svcs = S.services.filter(s => s.doctor_id === doc.id);
+    h += '<div class="card"><div class="sec-title" style="margin:0 0 9px">الخدمة</div><div class="wrap">';
+    h += svcs.map(s => `<button class="chip ${b.serviceId === s.id ? 'active' : ''}" data-act="pickService" data-id="${s.id}">${esc(s.name)} · ${s.price} ج</button>`).join('');
+    h += '</div></div>';
+
+    h += '<div class="card"><div class="sec-title" style="margin:0 0 9px">اليوم</div><div class="date-strip">';
+    for (let i = 0; i < 12; i++) {
+      const iso = isoAdd(isoToday(), i);
+      const works = (doc.work_days || []).includes(weekday(iso));
+      h += `<button class="date-btn ${b.date === iso ? 'active' : ''} ${works ? '' : 'off'}" data-act="pickDate" data-date="${iso}" ${works ? '' : 'disabled'}>
+        <div class="d">${DAYS_SHORT[weekday(iso)]}</div><div class="n">${dObj(iso).getDate()}</div></button>`;
+    }
+    h += '</div>';
+    if (b.date && !(doc.work_days || []).includes(weekday(b.date))) h += '<p class="small" style="color:var(--red);margin-top:8px">الطبيب مش متاح في اليوم ده.</p>';
+    h += '</div>';
+
+    if (b.date) {
+      const slots = buildSlots(doc, b.date);
+      h += '<div class="card"><div class="sec-title" style="margin:0 0 9px">الميعاد <span class="hint">' + arabicDate(b.date) + '</span></div>';
+      if (!slots.length) h += '<p class="small muted">مفيش مواعيد متاحة في اليوم ده.</p>';
+      else {
+        h += '<div class="slots">' + slots.map(s => `<button class="slot ${b.time === s.time ? 'active' : ''} ${s.taken ? 'off' : ''}" data-act="pickTime" data-time="${s.time}" ${s.taken ? 'disabled' : ''}>${fmtTime(s.time)}</button>`).join('') + '</div>';
+        h += '<p class="small muted" style="margin-top:9px">الميعاد المشطوب محجوز بالفعل.</p>';
+      }
+      h += '</div>';
+    }
+
+    if (b.time) {
+      h += `<div class="card">
+        <div class="sec-title" style="margin:0 0 9px">بيانات المريض</div>
+        <label class="field"><span class="lb">اسم المريض</span><input id="bkName" data-field="name" placeholder="مثال: أحمد محمد" value="${esc(b.name)}"></label>
+        <label class="field"><span class="lb">رقم الموبايل</span><input id="bkPhone" data-field="phone" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(b.phone)}"></label>
+        <button class="btn" data-act="confirmBooking">تأكيد الحجز — ${fmtTime(b.time)}</button>
+        <p class="small muted center" style="margin-top:8px">هيوصلك تذكير واتساب قبل الميعاد بـ 24 ساعة.</p>
+      </div>`;
+    }
+  }
+  return h;
+}
+
+function buildSlots(doc, date) {
+  const out = [];
+  const taken = new Set(S.appts.filter(a => a.doctor_id === doc.id && a.appt_date === date && a.status !== 'cancelled').map(a => a.appt_time));
+  const nowTime = new Date().toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  let t = doc.start_time;
+  for (let i = 0; i < 60 && t < doc.end_time; i++) {
+    const isPast = date === isoToday() && t <= nowTime;
+    out.push({ time: t, taken: taken.has(t) || isPast });
+    t = addMinutes(t, doc.slot_minutes);
+  }
+  return out;
+}
+
+function renderBookingDone() {
+  const d = S.done;
+  const doc = docById(d.doctor_id);
+  const msg = reminderText(d, doc);
+  return `<div class="card center" style="padding:22px 16px">
+    <div style="width:62px;height:62px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h3 style="font-size:18px">تم تأكيد الحجز</h3>
+    <p class="small muted" style="margin-top:4px">رقم الحجز #${d.id}</p>
+    <div class="divider"></div>
+    <div style="text-align:right;font-size:13.5px;line-height:2">
+      <div><b>الطبيب:</b> ${esc(doc.name)}</div>
+      <div><b>الخدمة:</b> ${esc(servById(d.service_id)?.name || '')}</div>
+      <div><b>الميعاد:</b> ${arabicDate(d.appt_date)} — ${fmtTime(d.appt_time)}</div>
+      <div><b>المريض:</b> ${esc(d.patient_name)} — ${esc(d.patient_phone)}</div>
+    </div>
+    <div class="divider"></div>
+    <div class="sec-title" style="margin:0 0 8px">رسالة التذكير (نموذج)</div>
+    <div class="wa"><div class="bubble">${esc(msg)}</div><div class="t">واتساب · تذكير تلقائي قبل الميعاد بـ 24 ساعة</div></div>
+    <button class="btn ghost" style="margin-top:14px" data-act="resetBooking">حجز موعد تاني</button>
+  </div>`;
+}
+
+function reminderText(a, doc) {
+  return 'أهلاً ' + a.patient_name + ' 👋\nبنفكّرك بميعادك في عيادة النور التخصصية:\n\n👨‍⚕️ ' + doc.name + '\n🗓 ' + arabicDate(a.appt_date) + '\n⏰ ' + fmtTime(a.appt_time) + '\n\nلو محتاج تأجل، رد على الرسالة دي.\nعيادة النور التخصصية — شبين الكوم';
+}
+/* ============ 2) لوحة الاستقبال ============ */
+function renderReception() {
+  const today = todayAppts();
+  const total = today.filter(a => a.status !== 'cancelled').length;
+  const waiting = today.filter(a => a.status === 'waiting').length;
+  const done = today.filter(a => a.status === 'done').length;
+  const cancelled = today.filter(a => a.status === 'cancelled').length;
+
+  let h = `<div class="stats">
+    <div class="stat"><b>${total}</b><span>حجوزات اليوم</span></div>
+    <div class="stat"><b style="color:var(--amber)">${waiting}</b><span>في الانتظار</span></div>
+    <div class="stat"><b style="color:var(--green)">${done}</b><span>تم الكشف</span></div>
+    <div class="stat"><b style="color:var(--red)">${cancelled}</b><span>ملغي</span></div>
+  </div>`;
+
+  h += '<div class="pill-row" style="margin-bottom:11px">';
+  h += `<button class="chip ${S.recFilter === 'all' ? 'active' : ''}" data-act="recFilter" data-id="all">الكل</button>`;
+  h += S.doctors.map(d => `<button class="chip ${S.recFilter === d.id ? 'active' : ''}" data-act="recFilter" data-id="${d.id}">${esc(d.name)}</button>`).join('');
+  h += '</div>';
+
+  let rows = today.slice().sort((a, b) => a.appt_time.localeCompare(b.appt_time));
+  if (S.recFilter !== 'all') rows = rows.filter(a => a.doctor_id === S.recFilter);
+
+  if (!rows.length) {
+    h += '<div class="card empty"><div class="ico">📋</div>مفيش حجوزات في اليوم ده.</div>';
+    return h;
+  }
+
+  const groups = {};
+  rows.forEach(a => { (groups[a.doctor_id] = groups[a.doctor_id] || []).push(a); });
+
+  Object.keys(groups).forEach(did => {
+    const doc = docById(Number(did));
+    h += `<div class="sec-title"><span>${esc(doc.name)}</span><span class="hint">${esc(doc.room || '')}</span></div><div class="card">`;
+    groups[did].forEach(a => { h += apptRow(a, doc); });
+    h += '</div>';
+  });
+  return h;
+}
+
+function apptRow(a, doc) {
+  const st = STATUS[a.status] || { t: a.status, c: 'gray' };
+  let acts = '';
+  if (a.status === 'confirmed') acts = `<button class="btn sm line" data-act="apptAction" data-id="${a.id}" data-status="waiting">تسجيل حضور</button><button class="btn sm danger" data-act="apptAction" data-id="${a.id}" data-status="cancelled">إلغاء</button>`;
+  else if (a.status === 'waiting') acts = `<button class="btn sm" data-act="apptAction" data-id="${a.id}" data-status="in_visit">بدء الكشف</button><button class="btn sm danger" data-act="apptAction" data-id="${a.id}" data-status="cancelled">إلغاء</button>`;
+  else if (a.status === 'in_visit') acts = `<button class="btn sm line" data-act="apptAction" data-id="${a.id}" data-status="done">إنهاء الزيارة</button>`;
+  else acts = `<button class="btn sm ghost" data-act="openPatient" data-id="${a.patient_id}">ملف المريض</button>`;
+
+  return `<div class="appt">
+    <div class="tbox">${fmtTime(a.appt_time).replace(' ', '<small>') + '</small>'}</div>
+    <div class="body">
+      <div class="nm">${esc(a.patient?.name || 'مريض')}
+        ${a.queue_no ? `<span class="badge amber">دور ${a.queue_no}</span>` : ''}
+        <span class="badge ${st.c}">${st.t}</span>
+      </div>
+      <div class="sv">${esc(a.service?.name || '')} · ${esc(a.patient?.phone || '')}</div>
+      ${a.notes ? `<div class="small muted" style="margin-top:3px">📝 ${esc(a.notes)}</div>` : ''}
+      <div class="acts">${acts}</div>
+    </div>
+  </div>`;
+}
+
+async function setApptStatus(id, status) {
+  const a = S.appts.find(x => x.id === id);
+  if (!a) return;
+  if (status === 'cancelled' && !confirm('تأكيد إلغاء الحجز؟')) return;
+  const patch = { status };
+  if (status === 'waiting') {
+    const qs = todayAppts().filter(x => x.doctor_id === a.doctor_id && (x.status === 'waiting' || x.status === 'in_visit')).map(x => x.queue_no || 0);
+    patch.queue_no = (qs.length ? Math.max.apply(null, qs) : 0) + 1;
+  }
+  try {
+    await sb('appointments?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(patch) });
+    Object.assign(a, patch);
+    render();
+    toast(status === 'waiting' ? 'تم تسجيل الحضور — الدور ' + patch.queue_no : 'تم تحديث الحالة');
+  } catch (e) { toast('مش قادر أحدّث الحالة'); }
+}
+
+/* ============ 3) الأطباء ============ */
+function renderDoctors() {
+  let h = '<div class="sec-title">الأطباء وجداولهم <span class="hint">' + S.doctors.length + ' أطباء</span></div>';
+  h += S.doctors.map(d => {
+    const days = (d.work_days || []).map(x => DAYS[x]).join(' · ');
+    const svcs = S.services.filter(s => s.doctor_id === d.id);
+    return `<div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div class="avatar" style="background:${d.color || '#0f766e'}">${esc(initials(d.name))}</div>
+        <div style="flex:1;min-width:0">
+          <div class="nm" style="font-weight:800">${esc(d.name)}</div>
+          <div class="sp small muted">${esc(d.specialty)}</div>
+        </div>
+        <button class="btn sm ghost" data-act="editDoctor" data-id="${d.id}">تعديل</button>
+      </div>
+      <div class="divider"></div>
+      <div class="small" style="line-height:2">
+        <div>🏥 <b>${esc(d.room || '—')}</b></div>
+        <div>🕐 <b>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</b> · مدة الكشف ${d.slot_minutes} دقيقة</div>
+        <div>📅 ${esc(days)}</div>
+        ${d.vacation_note ? `<div style="color:var(--amber)">🌴 ${esc(d.vacation_note)}</div>` : ''}
+      </div>
+      <div class="wrap" style="margin-top:9px">${svcs.map(s => `<span class="badge gray">${esc(s.name)} · ${s.price} ج</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+  return h;
+}
+
+function openDoctorSheet(id) {
+  const d = docById(id);
+  const days = d.work_days || [];
+  const body = `<h3>تعديل جدول ${esc(d.name)}</h3>
+    <div class="grid2">
+      <label class="field"><span class="lb">من</span><input type="time" id="edStart" value="${d.start_time}"></label>
+      <label class="field"><span class="lb">إلى</span><input type="time" id="edEnd" value="${d.end_time}"></label>
+    </div>
+    <label class="field"><span class="lb">مدة الكشف (دقيقة)</span><input type="number" id="edSlot" min="5" max="90" step="5" value="${d.slot_minutes}"></label>
+    <label class="field"><span class="lb">أيام العمل</span></label>
+    <div class="wrap" id="edDays" style="margin-bottom:12px">
+      ${DAYS.map((n, i) => `<button class="chip ${days.includes(i) ? 'active' : ''}" data-act="toggleDay" data-day="${i}">${n}</button>`).join('')}
+    </div>
+    <label class="field"><span class="lb">ملاحظة الإجازة (اختياري)</span><input id="edVac" value="${esc(d.vacation_note || '')}" placeholder="مثال: إجازة يوم الخميس"></label>
+    <button class="btn" data-act="saveDoctor" data-id="${d.id}">حفظ التعديلات</button>
+    <button class="btn ghost" style="margin-top:8px" data-act="closeSheet">إلغاء</button>`;
+  S.doctorEdit = { id, days: days.slice() };
+  showSheet(body);
+}
+
+async function saveDoctor() {
+  const ed = S.doctorEdit; if (!ed) return;
+  const patch = {
+    start_time: $('#edStart').value, end_time: $('#edEnd').value,
+    slot_minutes: Number($('#edSlot').value) || 20,
+    work_days: ed.days.slice().sort(),
+    vacation_note: $('#edVac').value.trim() || null
+  };
+  try {
+    await sb('doctors?id=eq.' + ed.id, { method: 'PATCH', body: JSON.stringify(patch) });
+    Object.assign(docById(ed.id), patch);
+    closeSheet(); render(); toast('تم حفظ الجدول');
+  } catch (e) { toast('مش قادر أحفظ التعديل'); }
+}
+
+/* ============ 4) المرضى ============ */
+function renderPatients() {
+  if (S.patientId) return renderPatientFile(S.patientId);
+  const q = S.patientQuery.trim();
+  const list = S.patients.filter(p => !q || p.name.includes(q) || (p.phone || '').includes(q));
+  let h = `<div class="sec-title">المرضى <span class="hint">${S.patients.length} مريض</span></div>
+    <div class="card tight"><input id="pq" placeholder="ابحث بالاسم أو رقم الموبايل" value="${esc(S.patientQuery)}" data-field="patientQuery"></div>`;
+  if (!list.length) return h + '<div class="card empty"><div class="ico">🔍</div>مفيش نتائج.</div>';
+  h += '<div class="card">' + list.map(p => {
+    const visits = S.appts.filter(a => a.patient_id === p.id && a.status === 'done').length;
+    return `<button class="appt" style="width:100%;text-align:right" data-act="openPatient" data-id="${p.id}">
+      <div class="avatar" style="background:#e2e8f0;color:#475569;width:40px;height:40px;border-radius:12px;font-size:13px">${esc(initials(p.name))}</div>
+      <div class="body">
+        <div class="nm">${esc(p.name)}</div>
+        <div class="sv">${esc(p.phone || '')} ${p.age ? '· ' + p.age + ' سنة' : ''} ${p.gender ? '· ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') : ''}</div>
+      </div>
+      <div style="align-self:center"><span class="badge gray">${visits} زيارة</span></div>
+    </button>`;
+  }).join('') + '</div>';
+  return h;
+}
+
+function renderPatientFile(id) {
+  const p = S.patients.find(x => x.id === id);
+  if (!p) return '<div class="card empty">المريض مش موجود.</div>';
+  const visits = S.appts.filter(a => a.patient_id === p.id).sort((a, b) => b.appt_date.localeCompare(a.appt_date));
+  const past = visits.filter(a => a.status === 'done');
+  const upcoming = visits.filter(a => a.appt_date >= isoToday() && ['confirmed', 'waiting'].includes(a.status));
+  let h = `<button class="chip" data-act="closePatient" style="margin-bottom:10px">→ رجوع للمرضى</button>
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div class="avatar" style="background:var(--teal)">${esc(initials(p.name))}</div>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:16px">${esc(p.name)}</div>
+          <div class="small muted">${p.age ? p.age + ' سنة' : ''} ${p.gender ? '· ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') : ''}</div>
+          <a href="tel:${esc(p.phone || '')}" class="small" style="display:inline-block;margin-top:4px">📞 ${esc(p.phone || '—')}</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <label class="field" style="margin:0"><span class="lb">ملاحظات الطبيب</span>
+        <textarea id="pNotes" placeholder="حساسية، أمراض مزمنة، ملاحظات...">${esc(p.notes || '')}</textarea>
+      </label>
+      <button class="btn sm line" style="margin-top:8px" data-act="saveNotes" data-id="${p.id}">حفظ الملاحظات</button>
+      <button class="btn sm ghost" style="margin-top:8px" data-act="bookForPatient" data-id="${p.id}">حجز موعد جديد</button>
+    </div>`;
+
+  if (upcoming.length) {
+    h += '<div class="sec-title">مواعيد قادمة</div><div class="card">';
+    upcoming.forEach(a => {
+      const st = STATUS[a.status];
+      h += `<div class="visit"><div class="dot" style="background:#f59e0b"></div><div style="flex:1">
+        <div style="font-weight:700;font-size:13.5px">${arabicDate(a.appt_date)} — ${fmtTime(a.appt_time)} <span class="badge ${st.c}">${st.t}</span></div>
+        <div class="small muted">${esc(docById(a.doctor_id)?.name || '')} · ${esc(a.service?.name || '')}</div></div></div>`;
+    });
+    h += '</div>';
+  }
+
+  h += `<div class="sec-title">الزيارات السابقة <span class="hint">${past.length}</span></div><div class="card">`;
+  if (!past.length) h += '<div class="empty">مفيش زيارات سابقة.</div>';
+  else past.forEach(a => {
+    h += `<div class="visit"><div class="dot"></div><div style="flex:1">
+      <div style="font-weight:700;font-size:13.5px">${arabicDate(a.appt_date)}</div>
+      <div class="small muted">${esc(docById(a.doctor_id)?.name || '')} · ${esc(a.service?.name || '')}</div>
+      ${a.notes ? `<div class="small" style="margin-top:3px">📝 ${esc(a.notes)}</div>` : ''}
+    </div></div>`;
+  });
+  h += '</div>';
+  return h;
+}
+
+async function saveNotes(id) {
+  const val = $('#pNotes').value.trim();
+  try {
+    await sb('patients?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ notes: val || null }) });
+    const p = S.patients.find(x => x.id === id); if (p) p.notes = val || null;
+    toast('تم حفظ الملاحظات');
+  } catch (e) { toast('مش قادر أحفظ الملاحظات'); }
+}
+
+/* ============ 5) التذكيرات ============ */
+function renderReminders() {
+  const nowTime = new Date().toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  const today = todayAppts().filter(a => a.appt_time >= nowTime && ['confirmed', 'waiting'].includes(a.status));
+  const tomorrow = S.appts.filter(a => a.appt_date === isoAdd(isoToday(), 1) && ['confirmed', 'waiting'].includes(a.status));
+  let h = '<div class="sec-title">التذكيرات <span class="hint">واتساب</span></div>';
+  h += `<div class="card" style="background:var(--mint);border-color:var(--mint-2)">
+    <div class="small" style="line-height:1.9">التذكير بيتبعت تلقائي قبل الميعاد بـ 24 ساعة على واتساب. الرسائل هنا <b>نموذج تجريبي</b> — مش بتتبعت فعليًا، بتوريك شكل الرسالة اللي المريض هيشوفها.</div>
+  </div>`;
+
+  const block = (title, list) => {
+    let s = `<div class="sec-title">${title} <span class="hint">${list.length}</span></div>`;
+    if (!list.length) return s + '<div class="card empty">مفيش تذكيرات.</div>';
+    s += '<div class="card">';
+    list.forEach(a => {
+      const doc = docById(a.doctor_id);
+      s += `<div class="appt"><div class="tbox">${fmtTime(a.appt_time).replace(' ', '<small>') + '</small>'}</div>
+        <div class="body">
+          <div class="nm">${esc(a.patient?.name || '')} ${a.reminder_sent ? '<span class="badge green">اتبعت</span>' : '<span class="badge gray">لم يتبعت</span>'}</div>
+          <div class="sv">${esc(doc?.name || '')} · ${shortDate(a.appt_date)}</div>
+          <div class="acts"><button class="btn sm ghost" data-act="previewReminder" data-id="${a.id}">معاينة الرسالة</button></div>
+        </div></div>`;
+    });
+    return s + '</div>';
+  };
+  h += block('حجوزات النهاردة الجاية', today);
+  h += block('حجوزات بكرة', tomorrow);
+  return h;
+}
+
+function openReminderSheet(id) {
+  const a = S.appts.find(x => x.id === id);
+  const doc = docById(a.doctor_id);
+  const msg = reminderText({ patient_name: a.patient?.name || '', appt_date: a.appt_date, appt_time: a.appt_time }, doc);
+  showSheet(`<h3>تذكير — ${esc(a.patient?.name || '')}</h3>
+    <div class="wa"><div class="bubble">${esc(msg)}</div><div class="t">واتساب · نموذج تجريبي</div></div>
+    <p class="small muted" style="margin:10px 0 12px">في النسخة الشغالة الرسالة دي بتتبعت تلقائي على رقم المريض قبل الميعاد بـ 24 ساعة.</p>
+    <button class="btn wa" data-act="sendReminder" data-id="${a.id}">إرسال التذكير (تجريبي)</button>
+    <button class="btn ghost" style="margin-top:8px" data-act="closeSheet">إغلاق</button>`);
+}
+
+async function sendReminder(id) {
+  try {
+    await sb('appointments?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ reminder_sent: true }) });
+    const a = S.appts.find(x => x.id === id); if (a) a.reminder_sent = true;
+    closeSheet(); render(); toast('تم تسجيل إرسال التذكير (تجريبي)');
+  } catch (e) { toast('حصلت مشكلة'); }
+}
+/* ============ تأكيد الحجز ============ */
+async function confirmBooking() {
+  const b = S.booking;
+  const doc = docById(b.doctorId);
+  const name = (b.name || '').trim();
+  const phone = (b.phone || '').replace(/\D/g, '');
+  if (name.length < 3) return toast('اكتب اسم المريض');
+  if (phone.length < 10) return toast('رقم الموبايل مش مكتمل');
+  if (!b.serviceId) return toast('اختار الخدمة الأول');
+
+  const btn = $('[data-act="confirmBooking"]');
+  if (btn) { btn.disabled = true; btn.textContent = 'جاري التأكيد...'; }
+  try {
+    let patient = S.patients.find(p => (p.phone || '').replace(/\D/g, '') === phone);
+    if (!patient) {
+      const created = await sb('patients', { method: 'POST', body: JSON.stringify([{ name: name, phone: phone }]) });
+      patient = created[0]; S.patients.push(patient);
+    }
+    const row = {
+      patient_id: patient.id, doctor_id: doc.id, service_id: b.serviceId,
+      appt_date: b.date, appt_time: b.time, status: 'confirmed', reminder_sent: false
+    };
+    const created = await sb('appointments', { method: 'POST', body: JSON.stringify([row]) });
+    const appt = created[0];
+    appt.patient = patient; appt.service = servById(b.serviceId);
+    S.appts.push(appt);
+    S.done = Object.assign({}, appt, { patient_name: name, patient_phone: phone });
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    toast('الحجز ما تمّش — حاول تاني');
+    if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الحجز'; }
+  }
+}
+
+/* ============ الشيت ============ */
+function showSheet(html) {
+  $('#sheetHost').innerHTML = '<div class="sheet-wrap"><div class="sheet"><div class="grab"></div>' + html + '</div></div>';
+}
+function closeSheet() { $('#sheetHost').innerHTML = ''; }
+
+/* ============ الأحداث ============ */
+document.addEventListener('click', function (e) {
+  const navBtn = e.target.closest('#nav button');
+  if (navBtn) {
+    S.tab = navBtn.dataset.tab;
+    S.patientId = null;
+    if (S.tab === 'booking') S.done = null;
+    render(); window.scrollTo({ top: 0 });
+    return;
+  }
+  const wrap = e.target.closest('.sheet-wrap');
+  if (wrap && e.target === wrap) { closeSheet(); return; }
+
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+  const id = t.dataset.id != null ? Number(t.dataset.id) : null;
+
+  if (act === 'pickDoc') {
+    const b = S.booking;
+    S.booking = { doctorId: id, serviceId: null, date: null, time: null, name: b.name, phone: b.phone };
+    render();
+  } else if (act === 'pickService') {
+    S.booking.serviceId = id; render();
+  } else if (act === 'pickDate') {
+    S.booking.date = t.dataset.date; S.booking.time = null; render();
+  } else if (act === 'pickTime') {
+    S.booking.time = t.dataset.time; render();
+  } else if (act === 'confirmBooking') {
+    confirmBooking();
+  } else if (act === 'resetBooking') {
+    S.done = null; S.booking = { doctorId: null, serviceId: null, date: null, time: null, name: '', phone: '' };
+    render(); window.scrollTo({ top: 0 });
+  } else if (act === 'reload') {
+    S.loading = true; S.error = null; render(); init();
+  } else if (act === 'recFilter') {
+    S.recFilter = t.dataset.id === 'all' ? 'all' : Number(t.dataset.id); render();
+  } else if (act === 'apptAction') {
+    setApptStatus(id, t.dataset.status);
+  } else if (act === 'editDoctor') {
+    openDoctorSheet(id);
+  } else if (act === 'toggleDay') {
+    if (!S.doctorEdit) return;
+    const day = Number(t.dataset.day);
+    const arr = S.doctorEdit.days; const i = arr.indexOf(day);
+    if (i >= 0) arr.splice(i, 1); else arr.push(day);
+    t.classList.toggle('active');
+  } else if (act === 'saveDoctor') {
+    saveDoctor();
+  } else if (act === 'closeSheet') {
+    closeSheet();
+  } else if (act === 'openPatient') {
+    S.patientId = id; S.tab = 'patients'; render(); window.scrollTo({ top: 0 });
+  } else if (act === 'closePatient') {
+    S.patientId = null; render();
+  } else if (act === 'saveNotes') {
+    saveNotes(id);
+  } else if (act === 'bookForPatient') {
+    const p = S.patients.find(x => x.id === id);
+    S.booking = { doctorId: null, serviceId: null, date: null, time: null, name: p ? p.name : '', phone: p ? (p.phone || '') : '' };
+    S.patientId = null; S.tab = 'booking'; S.done = null; render(); window.scrollTo({ top: 0 });
+  } else if (act === 'previewReminder') {
+    openReminderSheet(id);
+  } else if (act === 'sendReminder') {
+    sendReminder(id);
+  }
+});
+
+document.addEventListener('input', function (e) {
+  const f = e.target.dataset.field;
+  if (!f) return;
+  if (f === 'patientQuery') {
+    S.patientQuery = e.target.value;
+    render();
+    const el = $('#pq');
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  } else {
+    S.booking[f] = e.target.value;
+  }
+});
+
+/* ============ بيانات اليوم الاحتياطية ============ */
+async function ensureTodayData() {
+  if (todayAppts().length || !S.doctors.length || !S.patients.length) return;
+  const rows = [];
+  S.doctors.slice(0, 3).forEach(function (d, i) {
+    const p = S.patients[i % S.patients.length];
+    const svc = S.services.find(function (s) { return s.doctor_id === d.id; });
+    rows.push({
+      patient_id: p.id, doctor_id: d.id, service_id: svc ? svc.id : null,
+      appt_date: isoToday(), appt_time: d.start_time,
+      status: i === 0 ? 'waiting' : (i === 1 ? 'confirmed' : 'done'),
+      queue_no: i === 0 ? 1 : null, reminder_sent: false
+    });
+  });
+  try {
+    const created = await sb('appointments', { method: 'POST', body: JSON.stringify(rows) });
+    created.forEach(function (c) {
+      c.patient = S.patients.find(function (p) { return p.id === c.patient_id; });
+      c.service = servById(c.service_id);
+      S.appts.push(c);
+    });
+  } catch (e) { /* تجاهل */ }
+}
+
+/* ============ بدء التشغيل ============ */
+async function init() {
+  try {
+    await loadAll();
+    await ensureTodayData();
+    S.error = null;
+  } catch (e) {
+    console.error(e);
+    S.error = e; S.loading = false;
+  }
+  render();
+}
+init();
+</script>
+</body>
+</html>
