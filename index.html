@@ -805,6 +805,10 @@ async function ensureTodayData() {
 /* ============ بدء التشغيل ============ */
 async function init() {
   try {
+    const qp = new URLSearchParams(location.search);
+    const tb = qp.get('tab');
+    if (tb && ['booking', 'reception', 'doctors', 'patients', 'reminders'].indexOf(tb) >= 0) S.tab = tb;
+    if (qp.get('patient')) { S.patientId = Number(qp.get('patient')); S.tab = 'patients'; }
     await loadAll();
     await ensureTodayData();
     S.error = null;
