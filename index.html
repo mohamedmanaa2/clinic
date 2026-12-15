@@ -116,7 +116,7 @@ textarea{min-height:74px;resize:vertical}
 .skel{background:linear-gradient(90deg,#eef2f6 25%,#f7f9fb 37%,#eef2f6 63%);background-size:400% 100%;animation:sk 1.3s infinite;border-radius:12px;height:64px;margin-bottom:10px}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 .divider{height:1px;background:var(--line);margin:12px 0}
-.pill-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -315,7 +315,9 @@ function renderBooking() {
     h += '<div class="card"><div class="sec-title" style="margin:0 0 9px">اليوم</div><div class="date-strip">';
     for (let i = 0; i < 12; i++) {
       const iso = isoAdd(isoToday(), i);
-      const works = (doc.work_days || []).includes(weekday(iso));
+      const nowT = new Date().toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+      const over = iso === isoToday() && nowT >= doc.end_time;
+      const works = (doc.work_days || []).includes(weekday(iso)) && !over;
       h += `<button class="date-btn ${b.date === iso ? 'active' : ''} ${works ? '' : 'off'}" data-act="pickDate" data-date="${iso}" ${works ? '' : 'disabled'}>
         <div class="d">${DAYS_SHORT[weekday(iso)]}</div><div class="n">${dObj(iso).getDate()}</div></button>`;
     }
