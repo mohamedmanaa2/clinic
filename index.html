@@ -269,7 +269,7 @@ function render() {
   const app = $('#app');
   if (S.loading) { app.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'; return; }
   if (S.error) {
-    app.innerHTML = '<div class="card center"><div style="font-size:30px">⚠️</div><h3 style="margin:8px 0">تعذر تحميل البيانات</h3><p class="small muted">اتأكد من الاتصال بالإنترنت وحاول تاني.</p><button class="btn" style="margin-top:12px" data-act="reload">إعادة المحاولة</button></div>';
+    app.innerHTML = '<div class="card center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><h3 style="margin:8px 0">تعذر تحميل البيانات</h3><p class="small muted">اتأكد من الاتصال بالإنترنت وحاول تاني.</p><button class="btn" style="margin-top:12px" data-act="reload">إعادة المحاولة</button></div>';
     return;
   }
   if (S.tab === 'booking') app.innerHTML = renderBooking();
@@ -387,7 +387,13 @@ function renderBookingDone() {
 }
 
 function reminderText(a, doc) {
-  return 'أهلاً ' + a.patient_name + ' 👋\nبنفكّرك بميعادك في عيادة النور التخصصية:\n\n👨‍⚕️ ' + doc.name + '\n🗓 ' + arabicDate(a.appt_date) + '\n⏰ ' + fmtTime(a.appt_time) + '\n\nلو محتاج تأجل، رد على الرسالة دي.\nعيادة النور التخصصية — شبين الكوم';
+  return 'أهلاً ' + a.patient_name + '\n' +
+    'بنفكّرك بميعادك في عيادة النور التخصصية:\n\n' +
+    'الطبيب: ' + doc.name + '\n' +
+    'التاريخ: ' + arabicDate(a.appt_date) + '\n' +
+    'الميعاد: ' + fmtTime(a.appt_time) + '\n\n' +
+    'لو محتاج تأجل، رد على الرسالة دي.\n' +
+    'عيادة النور التخصصية، شبين الكوم';
 }
 /* ============ 2) لوحة الاستقبال ============ */
 function renderReception() {
@@ -413,7 +419,7 @@ function renderReception() {
   if (S.recFilter !== 'all') rows = rows.filter(a => a.doctor_id === S.recFilter);
 
   if (!rows.length) {
-    h += '<div class="card empty"><div class="ico">📋</div>مفيش حجوزات في اليوم ده.</div>';
+    h += '<div class="card empty"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>مفيش حجوزات في اليوم ده.</div>';
     return h;
   }
 
@@ -538,7 +544,7 @@ function renderPatients() {
   const list = S.patients.filter(p => !q || p.name.includes(q) || (p.phone || '').includes(q));
   let h = `<div class="sec-title">المرضى <span class="hint">${S.patients.length} مريض</span></div>
     <div class="card tight"><input id="pq" placeholder="ابحث بالاسم أو رقم الموبايل" value="${esc(S.patientQuery)}" data-field="patientQuery"></div>`;
-  if (!list.length) return h + '<div class="card empty"><div class="ico">🔍</div>مفيش نتائج.</div>';
+  if (!list.length) return h + '<div class="card empty"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>مفيش نتائج.</div>';
   h += '<div class="card">' + list.map(p => {
     const visits = S.appts.filter(a => a.patient_id === p.id && a.status === 'done').length;
     return `<button class="appt" style="width:100%;text-align:right" data-act="openPatient" data-id="${p.id}">
