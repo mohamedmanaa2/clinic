@@ -62,7 +62,7 @@ a{color:var(--teal);text-decoration:none}
 .btn.wa{background:#25d366;color:#06381c}
 .doc{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:var(--shadow)}
 .doc.sel{border-color:var(--teal);background:#f7fdfb;box-shadow:0 0 0 2px rgba(15,118,110,.12)}
-.avatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.avatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex:0 0 auto;white-space:nowrap;overflow:hidden}
 .doc .nm{font-weight:700;font-size:14.5px}
 .doc .sp{font-size:12.5px;color:var(--muted);margin-top:1px}
 .doc .meta{font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
@@ -202,7 +202,7 @@ function addMinutes(t, mins) {
 }
 function initials(name) {
   const parts = String(name).replace(/^د\.\s*/, '').trim().split(/\s+/);
-  return (parts[0] || '') + ' ' + (parts[1] ? parts[1][0] : '');
+  return (parts[0] || '').slice(0, 6);
 }
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -443,7 +443,7 @@ function apptRow(a, doc) {
         <span class="badge ${st.c}">${st.t}</span>
       </div>
       <div class="sv">${esc(a.service?.name || '')} · ${esc(a.patient?.phone || '')}</div>
-      ${a.notes ? `<div class="small muted" style="margin-top:3px">📝 ${esc(a.notes)}</div>` : ''}
+      ${a.notes ? `<div class="small muted" style="margin-top:3px">ملاحظة: ${esc(a.notes)}</div>` : ''}
       <div class="acts">${acts}</div>
     </div>
   </div>`;
@@ -483,10 +483,10 @@ function renderDoctors() {
       </div>
       <div class="divider"></div>
       <div class="small" style="line-height:2">
-        <div>🏥 <b>${esc(d.room || '—')}</b></div>
-        <div>🕐 <b>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</b> · مدة الكشف ${d.slot_minutes} دقيقة</div>
-        <div>📅 ${esc(days)}</div>
-        ${d.vacation_note ? `<div style="color:var(--amber)">🌴 ${esc(d.vacation_note)}</div>` : ''}
+        <div><span class="muted">العيادة:</span> <b>${esc(d.room || '—')}</b></div>
+        <div><span class="muted">المواعيد:</span> <b>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</b> · الكشف ${d.slot_minutes} دقيقة</div>
+        <div><span class="muted">أيام العمل:</span> ${esc(days)}</div>
+        ${d.vacation_note ? `<div style="color:var(--amber)">إجازة: ${esc(d.vacation_note)}</div>` : ''}
       </div>
       <div class="wrap" style="margin-top:9px">${svcs.map(s => `<span class="badge gray">${esc(s.name)} · ${s.price} ج</span>`).join('')}</div>
     </div>`;
@@ -564,7 +564,7 @@ function renderPatientFile(id) {
         <div style="flex:1">
           <div style="font-weight:800;font-size:16px">${esc(p.name)}</div>
           <div class="small muted">${p.age ? p.age + ' سنة' : ''} ${p.gender ? '· ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') : ''}</div>
-          <a href="tel:${esc(p.phone || '')}" class="small" style="display:inline-block;margin-top:4px">📞 ${esc(p.phone || '—')}</a>
+          <a href="tel:${esc(p.phone || '')}" class="small" style="display:inline-block;margin-top:4px">اتصال: ${esc(p.phone || '—')}</a>
         </div>
       </div>
       <div class="divider"></div>
@@ -592,7 +592,7 @@ function renderPatientFile(id) {
     h += `<div class="visit"><div class="dot"></div><div style="flex:1">
       <div style="font-weight:700;font-size:13.5px">${arabicDate(a.appt_date)}</div>
       <div class="small muted">${esc(docById(a.doctor_id)?.name || '')} · ${esc(a.service?.name || '')}</div>
-      ${a.notes ? `<div class="small" style="margin-top:3px">📝 ${esc(a.notes)}</div>` : ''}
+      ${a.notes ? `<div class="small" style="margin-top:3px">ملاحظة: ${esc(a.notes)}</div>` : ''}
     </div></div>`;
   });
   h += '</div>';
