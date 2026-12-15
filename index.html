@@ -222,7 +222,7 @@ async function sb(path, opts = {}) {
     body: opts.body
   });
   const txt = await res.text();
-  if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + txt.slice(0, 200));
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' - ' + txt.slice(0, 200));
   return txt ? JSON.parse(txt) : null;
 }
 
@@ -277,10 +277,10 @@ function render() {
   else if (S.tab === 'doctors') app.innerHTML = renderDoctors();
   else if (S.tab === 'patients') app.innerHTML = renderPatients();
   else app.innerHTML = renderReminders();
-  app.insertAdjacentHTML('beforeend', '<div class="footer">نظام حجز العيادات — نسخة تجريبية من أبعاد</div>');
+  app.insertAdjacentHTML('beforeend', '<div class="footer">نظام حجز العيادات - نسخة تجريبية من أبعاد</div>');
   if (S.tab === 'booking') { const n = $('#bkName'), p = $('#bkPhone'); if (n) n.value = S.booking.name; if (p) p.value = S.booking.phone; }
   const headSub = $('#headSub');
-  headSub.textContent = arabicDate(isoToday()) + ' — شبين الكوم، المنوفية';
+  headSub.textContent = arabicDate(isoToday()) + ' - شبين الكوم، المنوفية';
 }
 
 /* ============ 1) حجز موعد ============ */
@@ -299,7 +299,7 @@ function renderBooking() {
         <div class="sp">${esc(d.specialty)}</div>
         <div class="meta">
           <span>${esc(d.room || '')}</span>
-          <span>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</span>
+          <span>${fmtTime(d.start_time)} - ${fmtTime(d.end_time)}</span>
           <span>الكشف ${d.slot_minutes} دقيقة</span>
         </div>
       </div>
@@ -341,7 +341,7 @@ function renderBooking() {
         <div class="sec-title" style="margin:0 0 9px">بيانات المريض</div>
         <label class="field"><span class="lb">اسم المريض</span><input id="bkName" data-field="name" placeholder="مثال: أحمد محمد" value="${esc(b.name)}"></label>
         <label class="field"><span class="lb">رقم الموبايل</span><input id="bkPhone" data-field="phone" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(b.phone)}"></label>
-        <button class="btn" data-act="confirmBooking">تأكيد الحجز — ${fmtTime(b.time)}</button>
+        <button class="btn" data-act="confirmBooking">تأكيد الحجز - ${fmtTime(b.time)}</button>
         <p class="small muted center" style="margin-top:8px">هيوصلك تذكير واتساب قبل الميعاد بـ 24 ساعة.</p>
       </div>`;
     }
@@ -376,8 +376,8 @@ function renderBookingDone() {
     <div style="text-align:right;font-size:13.5px;line-height:2">
       <div><b>الطبيب:</b> ${esc(doc.name)}</div>
       <div><b>الخدمة:</b> ${esc(servById(d.service_id)?.name || '')}</div>
-      <div><b>الميعاد:</b> ${arabicDate(d.appt_date)} — ${fmtTime(d.appt_time)}</div>
-      <div><b>المريض:</b> ${esc(d.patient_name)} — ${esc(d.patient_phone)}</div>
+      <div><b>الميعاد:</b> ${arabicDate(d.appt_date)} - ${fmtTime(d.appt_time)}</div>
+      <div><b>المريض:</b> ${esc(d.patient_name)} - ${esc(d.patient_phone)}</div>
     </div>
     <div class="divider"></div>
     <div class="sec-title" style="margin:0 0 8px">رسالة التذكير (نموذج)</div>
@@ -470,7 +470,7 @@ async function setApptStatus(id, status) {
     await sb('appointments?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(patch) });
     Object.assign(a, patch);
     render();
-    toast(status === 'waiting' ? 'تم تسجيل الحضور — الدور ' + patch.queue_no : 'تم تحديث الحالة');
+    toast(status === 'waiting' ? 'تم تسجيل الحضور - الدور ' + patch.queue_no : 'تم تحديث الحالة');
   } catch (e) { toast('مش قادر أحدّث الحالة'); }
 }
 
@@ -491,8 +491,8 @@ function renderDoctors() {
       </div>
       <div class="divider"></div>
       <div class="small" style="line-height:2">
-        <div><span class="muted">العيادة:</span> <b>${esc(d.room || '—')}</b></div>
-        <div><span class="muted">المواعيد:</span> <b>${fmtTime(d.start_time)} — ${fmtTime(d.end_time)}</b> · الكشف ${d.slot_minutes} دقيقة</div>
+        <div><span class="muted">العيادة:</span> <b>${esc(d.room || '-')}</b></div>
+        <div><span class="muted">المواعيد:</span> <b>${fmtTime(d.start_time)} - ${fmtTime(d.end_time)}</b> · الكشف ${d.slot_minutes} دقيقة</div>
         <div><span class="muted">أيام العمل:</span> ${esc(days)}</div>
         ${d.vacation_note ? `<div style="color:var(--amber)">إجازة: ${esc(d.vacation_note)}</div>` : ''}
       </div>
@@ -572,7 +572,7 @@ function renderPatientFile(id) {
         <div style="flex:1">
           <div style="font-weight:800;font-size:16px">${esc(p.name)}</div>
           <div class="small muted">${p.age ? p.age + ' سنة' : ''} ${p.gender ? '· ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') : ''}</div>
-          <a href="tel:${esc(p.phone || '')}" class="small" style="display:inline-block;margin-top:4px">اتصال: ${esc(p.phone || '—')}</a>
+          <a href="tel:${esc(p.phone || '')}" class="small" style="display:inline-block;margin-top:4px">اتصال: ${esc(p.phone || '-')}</a>
         </div>
       </div>
       <div class="divider"></div>
@@ -588,7 +588,7 @@ function renderPatientFile(id) {
     upcoming.forEach(a => {
       const st = STATUS[a.status];
       h += `<div class="visit"><div class="dot" style="background:#f59e0b"></div><div style="flex:1">
-        <div style="font-weight:700;font-size:13.5px">${arabicDate(a.appt_date)} — ${fmtTime(a.appt_time)} <span class="badge ${st.c}">${st.t}</span></div>
+        <div style="font-weight:700;font-size:13.5px">${arabicDate(a.appt_date)} - ${fmtTime(a.appt_time)} <span class="badge ${st.c}">${st.t}</span></div>
         <div class="small muted">${esc(docById(a.doctor_id)?.name || '')} · ${esc(a.service?.name || '')}</div></div></div>`;
     });
     h += '</div>';
@@ -623,7 +623,7 @@ function renderReminders() {
   const tomorrow = S.appts.filter(a => a.appt_date === isoAdd(isoToday(), 1) && ['confirmed', 'waiting'].includes(a.status));
   let h = '<div class="sec-title">التذكيرات <span class="hint">واتساب</span></div>';
   h += `<div class="card" style="background:var(--mint);border-color:var(--mint-2)">
-    <div class="small" style="line-height:1.9">التذكير بيتبعت تلقائي قبل الميعاد بـ 24 ساعة على واتساب. الرسائل هنا <b>نموذج تجريبي</b> — مش بتتبعت فعليًا، بتوريك شكل الرسالة اللي المريض هيشوفها.</div>
+    <div class="small" style="line-height:1.9">التذكير بيتبعت تلقائي قبل الميعاد بـ 24 ساعة على واتساب. الرسائل هنا <b>نموذج تجريبي</b> - مش بتتبعت فعليًا، بتوريك شكل الرسالة اللي المريض هيشوفها.</div>
   </div>`;
 
   const block = (title, list) => {
@@ -650,7 +650,7 @@ function openReminderSheet(id) {
   const a = S.appts.find(x => x.id === id);
   const doc = docById(a.doctor_id);
   const msg = reminderText({ patient_name: a.patient?.name || '', appt_date: a.appt_date, appt_time: a.appt_time }, doc);
-  showSheet(`<h3>تذكير — ${esc(a.patient?.name || '')}</h3>
+  showSheet(`<h3>تذكير - ${esc(a.patient?.name || '')}</h3>
     <div class="wa"><div class="bubble">${esc(msg)}</div><div class="t">واتساب · نموذج تجريبي</div></div>
     <p class="small muted" style="margin:10px 0 12px">في النسخة الشغالة الرسالة دي بتتبعت تلقائي على رقم المريض قبل الميعاد بـ 24 ساعة.</p>
     <button class="btn wa" data-act="sendReminder" data-id="${a.id}">إرسال التذكير (تجريبي)</button>
@@ -695,7 +695,7 @@ async function confirmBooking() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
     console.error('BOOKING_FAIL', e && e.message ? e.message : e);
-    toast('الحجز ما تمّش — حاول تاني');
+    toast('الحجز ما تمّش - حاول تاني');
     if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الحجز'; }
   }
 }
